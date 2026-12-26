@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Leaderboard Roundup</title>
+<meta name="claude:search" content="A bright, hand-drawn-style scoreboard of AI model rankings from the major leaderboard sites, with one tab per source and one card per ranking. It shows a cross-board podium, the top models on each board, a confidence rating, and a search box that highlights a model. Also called an AI model leaderboard comparison or benchmark roundup.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;800&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: bright, cheery hand-made infographic — a sticker-board of report cards
+   IDEA: one tab per source, each a corkboard of report cards (one per ranking), plus a cross-board podium
+   COLOUR and TYPE: ink #1B1340 on sun-cream; one bright colour per source; Fredoka + Nunito + Caveat notes
+   LAYOUT: hero podium band, source tabs + search, card grid (1–3 cols), notes footer */
+:root{color-scheme:light dark;--ink:#1B1340;--mute:#4A4570;--bg:light-dark(#FFF8E7,#1B1340);--fg:light-dark(#1B1340,#FFF8E7);--fgm:light-dark(#4A4570,#CFC8F0);
+--sky:#5BB5FF;--skyt:#DDF0FF;--coral:#FF7A6B;--coralt:#FFE2DD;--lime:#9BE04A;--limet:#E9F8D3;--grape:#B99BFF;--grapet:#EDE5FF;--sun:#FFD23F;--sunt:#FFF1B8;--pink:#FF9ECF;--pinkt:#FFE6F3;--mint:#7FE0D4;--mintt:#DDF8F4;--orange:#FFB36B;--oranget:#FFEBD6}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip;
+background-image:radial-gradient(light-dark(#1B134014,#FFF8E714) 1.5px,transparent 1.5px);background-size:22px 22px}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px);max-width:1320px;margin:0 auto}
+h1,h2,h3{font-family:Fredoka,sans-serif;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,6vw,52px);font-weight:700}
+.hand{font-family:Caveat,cursive;font-weight:700}
+.sub{font-size:17px;color:var(--fgm);max-width:62ch;margin:10px 0 0}
+.uline{display:inline-block;position:relative}.uline svg{position:absolute;left:0;right:0;bottom:-10px;width:100%;height:14px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,48px);align-items:center}
+.pod{background:var(--sunt);color:var(--ink);border:3px solid var(--ink);border-radius:22px;box-shadow:6px 6px 0 var(--ink);padding:18px 18px 0;position:relative}
+.pod h2{font-size:22px}.pod .hand{font-size:22px;color:var(--mute)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:end;gap:10px;margin-top:14px}
+.step{text-align:center}.step .nm{font:600 16px/1.15 Fredoka,sans-serif;margin-bottom:6px;min-height:2.3em;display:flex;align-items:end;justify-content:center}
+.step .blk{border:3px solid var(--ink);border-bottom:0;border-radius:14px 14px 0 0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:Fredoka;font-weight:700}
+.step .blk b{font-size:clamp(28px,5vw,40px);line-height:1}.step .blk small{font:600 13px Nunito;padding:0 4px}
+.burst{position:absolute;top:-26px;right:-14px;width:84px;height:84px}
+.tally{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;padding:0;list-style:none}
+.tally li{background:var(--bg);color:var(--fg);border:2px solid var(--fg);border-radius:999px;padding:4px 12px;font-weight:800;font-size:14px}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding-top:0;padding-bottom:0;position:sticky;top:0;z-index:2;background:var(--bg)}
+.tools [role=tablist]{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:700 15px Nunito;min-height:44px;padding:0 16px;border-radius:999px;border:2.5px solid var(--fg);background:transparent;color:var(--fg);cursor:pointer}
+.chip small{font-weight:600;opacity:.75}
+.chip[aria-selected=true]{background:var(--fg);color:var(--bg)}
+.chip:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+input{font:16px Nunito;min-height:44px;padding:0 14px;border-radius:999px;border:2.5px solid var(--fg);background:var(--bg);color:var(--fg);flex:1 1 220px;max-width:340px}
+.src{padding-bottom:8px}.src[hidden]{display:none}
+.srchead{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;margin-bottom:6px}
+.srchead h2{font-size:clamp(26px,4vw,34px)}
+.srchead .tag{font:800 13px Nunito;background:var(--c);color:var(--ink);border:2px solid var(--ink);border-radius:999px;padding:2px 12px}
+.srcdesc{color:var(--fgm);max-width:80ch;margin:0 0 22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:28px}
+.card{background:var(--t);color:var(--ink);border:3px solid var(--ink);border-radius:20px;box-shadow:6px 6px 0 var(--ink);padding:18px 18px 16px;display:flex;flex-direction:column;gap:10px;transform:rotate(var(--r));transition:transform .2s}
+.card:hover{transform:rotate(0) translateY(-3px)}
+.card h3{font-size:22px}
+.metric{font:600 15px Fredoka;color:var(--mute)}
+.desc{font-size:15px;margin:0}
+.rows{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:7px}
+.row{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:8px;align-items:center;font-size:14.5px;border-radius:10px;padding:2px 4px}
+.row .rk{font:700 15px Fredoka;text-align:center}
+.row .bar{position:relative;height:26px;border:2px solid var(--ink);border-radius:8px;background:#fff8;overflow:hidden}
+.row .bar i{position:absolute;inset:0 auto 0 0;background:var(--c)}
+.row .bar span{position:relative;padding:0 8px;line-height:22px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.row .v{font:700 15px Fredoka;white-space:nowrap;text-align:right}
+.row.hit{background:var(--ink);color:#fff}.row.hit .bar{border-color:#fff}.row.hit .bar span{color:var(--ink)}
+.note{font-family:Caveat,cursive;font-size:20px;line-height:1.15;color:var(--mute);margin:0}
+.foot{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:13px;font-weight:600;color:var(--mute);padding-top:6px;border-top:2px dashed #1B134040}
+.go{font:700 15px Fredoka;color:var(--ink);background:var(--c);border:2.5px solid var(--ink);border-radius:12px;padding:8px 14px;text-decoration:none;box-shadow:3px 3px 0 var(--ink);min-height:44px;display:inline-flex;align-items:center}
+.conf{white-space:nowrap}
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:20px}
+.notes div{border:2.5px dashed var(--fg);border-radius:16px;padding:14px 16px}.notes h3{font-size:19px;margin-bottom:6px}.notes p{margin:0;font-size:15px;color:var(--fgm)}
+.ch{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.upd{flex:none;font:700 12px Nunito;color:var(--mute);padding:3px 10px;border:2px solid transparent;border-radius:999px;white-space:nowrap;margin-top:3px}
+.upd.new{color:var(--ink);background:#F2D675;border-color:var(--ink);box-shadow:2px 2px 0 var(--ink)}
+.card{scroll-margin-top:110px}
+.news{padding-bottom:0}.news[hidden]{display:none}
+.newsbox{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;background:var(--coralt);color:var(--ink);border:3px solid var(--ink);border-radius:18px;box-shadow:5px 5px 0 var(--ink);padding:12px 16px}
+.newsbox .hand{font-size:26px;margin-right:4px}.newsbox span{font-weight:800}.newsbox i.upd{font-style:normal;display:inline-block;margin:0 2px}
+.newsbox a{font:700 13px Nunito;color:var(--ink);background:#fff;border:2px solid var(--ink);border-radius:999px;padding:4px 12px;min-height:36px;display:inline-flex;align-items:center;text-decoration:none}
+.newsbox a:hover{background:var(--sunt)}
+/* version box, same four parts as the AI capex scoreboard: version, snapshot, weak spots, next refresh */
+.vb{padding-top:18px;padding-bottom:0}
+.verbar{display:flex;flex-wrap:wrap;background:var(--fg);gap:2.5px;border:2.5px solid var(--fg);border-radius:12px;overflow:hidden;font-size:14px}
+.verbar>span{padding:7px 14px;background:var(--bg)}
+.verbar .vb-ver{background:var(--grape);color:var(--ink);font-weight:800;letter-spacing:.5px}
+.verbar .vb-date{font-weight:800}
+.verbar .vb-stale{background:var(--sunt);color:var(--ink);font-weight:700}
+.verbar .vb-fresh{color:var(--fgm);flex:1 1 200px}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}.tools{position:static}.verbar>span{flex:1 1 auto}}
+@media(prefers-reduced-motion:reduce){.card{transition:none}}
+</style></head><body>
+
+<div class="band vb"><div class="verbar" id="verbar" role="group" aria-label="Version and data dates"></div></div>
+
+<aside class="band news" id="news" aria-label="What changed" hidden></aside>
+
+<header class="band hero">
+  <div>
+    <p class="hand" style="font-size:26px;margin:0;color:var(--fgm)" id="kicker">7 sources, 1 page</p>
+    <h1>Who's actually <span class="uline">winning<svg viewBox="0 0 200 14" preserveAspectRatio="none"><path d="M3 9 C40 3,80 13,120 6 S180 4,197 8" fill="none" stroke="#FF7A6B" stroke-width="5" stroke-linecap="round"/></svg></span> in AI right now?</h1>
+    <p class="sub">Every ranking the major AI leaderboard sites publish, one tab per source. Each card says what the ranking tests, shows its top 5 and links to the source. <b>Snapshot: Dec 20, 2026.</b></p>
+  </div>
+  <div class="pod" aria-label="Cross-board podium">
+    <svg class="burst" viewBox="0 0 84 84"><polygon id="bst" fill="#FF9ECF" stroke="#1B1340" stroke-width="3"/><text x="42" y="48" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="15" fill="#1B1340">#1s</text></svg>
+    <h2>Cross-board podium</h2>
+    <p class="hand" style="margin:2px 0 0" id="podnote">ranked by #1 spots on skill boards, with top-5 spots as tie-breaker</p>
+    <div class="steps" id="steps"></div>
+  </div>
+</header>
+
+<section class="band" style="padding-top:0">
+  <ul class="tally" id="tally" aria-label="Top-5 appearances per model on skill boards"></ul>
+</section>
+
+<nav class="band tools" aria-label="Sources">
+  <div role="tablist" id="tabs" aria-label="Choose a source"></div>
+  <input id="q" type="search" placeholder="Highlight a model, e.g. Gemini 4" aria-label="Highlight a model">
+</nav>
+
+<main id="main"></main>
+
+<section class="band">
+  <h2 style="font-size:28px;margin-bottom:16px">Read these boards with care</h2>
+  <div class="notes">
+    <div><h3>They measure different things</h3><p>Benchmarks test skills. Arena measures which answers people prefer. OpenRouter counts how much a model gets used. Cost and speed cards rank price and time, not quality.</p></div>
+    <div><h3>Small gaps are noise</h3><p>Arena scores carry ±5 or more, and Scale scores carry ± margins too. A 1–3 point lead is usually a statistical tie.</p></div>
+    <div><h3>Settings matter</h3><p>"Max", "xhigh" and "high" are reasoning-effort settings, and Scale also names the agent harness. The same model can rank very differently at another setting.</p></div>
+  </div>
+  <p class="note" style="margin-top:18px">Confidence ratings are mine. ~95% means I read the figure on the source page today. Lower means only part of the board could be read, or the page was ambiguous. Model names are lightly tidied so the same model matches across boards (e.g. "GPT 6.2 Astra" → "GPT-6.2 Astra"). The podium counts skill boards only: no usage, cost, speed or Arena cards. When models tie for #1, the one the source lists first gets the spot. The badge at each card’s top right shows when its ranking last changed (a new model or a new order), not when it was last checked; outlined means it changed in the latest refresh. “≤ Nov 30” means unchanged since at least then. Always check the source before you decide anything.</p>
+  <p style="margin:14px 0 0;font-size:14px;color:var(--fgm)">This is <span id="ver"></span>. The <a href="https://github.com/btaira/ai-leaderboard-roundup/commits/main/" target="_blank" rel="noopener" style="color:inherit;font-weight:800">version history</a> is on GitHub, one entry per update.</p>
+</section>
+
+<script>
+{
+/* ---- DATA: one source per tab, one card per ranking. rows: [name, value]. inv: lower is better. tally:false keeps a card out of the podium. upd: date the ranking (names or order) last changed; RUN: date of the latest refresh. data: where the figures are read from, when that differs from url (card) or url (source). ---- */
+const VER='v1.0'; /* bump on every published change; the version box and the commit title use it */
+const RUN='Dec 20, 2026';
+const S=[
+ {id:'aa',name:'Artificial Analysis',c:'--sky',url:'https://artificialanalysis.ai/leaderboards/models',tag:'Benchmarks · cost · speed',
+  desc:'An independent lab runs hard evals itself (Terminal-Bench, HLE-Diamond, FrontierPhysics, FrontierCode, GDP.pdf and more) and combines them into one Intelligence Index, now v5.1. It also measures what each model costs and how long it takes per task. Cost, speed and latency cards rank the 10 highest-scoring models only, so cheap but weak models don’t crowd them out.',
+  cards:[
+   {upd:'Dec 20, 2026',t:'Intelligence Index',metric:'Score (0–100)',desc:'One combined score across the lab’s own eval suite.',
+    rows:[['Claude Fable 5.2 (Max)',62],['GPT-6.3 Astra (Max)',61],['Gemini 4 Neon (Xhigh)',59],['Claude Opus 5.5 (Max)',55],['Gemini 4 Carbon (High)',55]],max:100,
+    note:'Scores fell 3–5 points across the top 5, probably from a change to the index (the methodology page now says v5.1), so don’t compare with last week. Opus 5.5 is listed ahead of Carbon; they tie at 55 with the new Gemini 4 Helium (“Gemini Helium” on the page).',date:'Dec 20, 2026',conf:'~95%'},
+   {upd:'Dec 20, 2026',t:'Cheapest frontier model',metric:'Cost per task, USD (lower is better)',desc:'What it costs to run the full eval suite, per task, among the top 10 by Intelligence Index.',
+    rows:[['GPT-6.1 Terra (Max)',1.08],['GPT-6.2 Sol (Max)',1.14],['Gemini 4 Hydrogen (Xhigh)',3.61],['Gemini 4 Helium (Xhigh)',3.8],['Gemini 4 Neon (Xhigh)',7.52]],max:1.08,inv:1,pre:'$',
+    note:'Gemini 4 Helium enters at #4 and GPT-6.3 Astra ($8.06) drops out. Most costs rose along with the index change; Fable 5.2 is the priciest at $32.63.',date:'Dec 20, 2026',conf:'~95%',tally:false},
+   {upd:'Dec 20, 2026',t:'Fastest frontier model',metric:'Time per task, minutes (lower is better)',desc:'Average wall-clock time to finish a task, among the top 10 by Intelligence Index.',
+    rows:[['Gemini 4 Helium (Xhigh)',11.2],['GPT-6.2 Sol (Max)',11.7],['Gemini 4 Hydrogen (Xhigh)',14.2],['GPT-6.3 Astra (Max)',16.2],['Gemini 4 Neon (Xhigh)',20.9]],max:11.2,inv:1,unit:' min',
+    note:'New #1: Gemini 4 Helium finishes in 11.2 min, half a minute ahead of GPT-6.2 Sol. GPT-6.1 Terra (21.1 min) drops out. Fable 5.2 is still the slowest of the top 10 at 51.3 min.',date:'Dec 20, 2026',conf:'~95%',tally:false},
+   {upd:'Dec 20, 2026',t:'Lowest latency',metric:'Time to first answer token, seconds (lower is better)',desc:'How long before the answer starts appearing, among the top 10 by Intelligence Index. Reasoning time counts.',
+    rows:[['Gemini 4 Helium (Xhigh)',26.2],['Gemini 4 Hydrogen (Xhigh)',36.9],['Gemini 4 Neon (Xhigh)',54.72],['Gemini 4 Carbon (High)',63.79],['GPT-6.2 Sol (Max)',107.85]],max:26.2,inv:1,unit:' s',
+    note:'New #1: Gemini 4 Helium starts answering in 26.2 s. Gemini 4 Argon left the top 10 models, so it is no longer eligible. Google holds the top 4; Claude Opus 5.5 (Max) is slowest to start at 370 s.',date:'Dec 20, 2026',conf:'~95%',tally:false},
+   {upd:'≤ Nov 30, 2026',t:'Largest context window',metric:'Tokens, millions',desc:'The most text a model can take in at once. Across the models the page lists.',
+    rows:[['Llama 4 Scout',10],['Claude Fable 5.2',1],['GPT-6.3 Astra',1],['Gemini 4 Neon',1],['Gemini 4 Carbon',1]],max:10,unit:'M',
+    note:'Unchanged. Llama 4 Scout is still alone at 10M in the table. Dozens tie at 1M; four from the top 10 are shown (a tie, not a ranking).',date:'Dec 20, 2026',conf:'~80%',tally:false}
+  ]},
+ {id:'oo',name:'Oossa',c:'--coral',url:'https://oossa.com/en/models',tag:'LiveBench',
+  desc:'A plain-language comparison of 34 model settings on the LiveBench suite (version Dec 16, 2026), which uses fresh questions so models can’t memorize them. The weighted overall mean plus 7 category scores, all 0–100. Category top 5s come from the 20 settings the page shows; the other 14 rank lower overall but could still place in a category.',
+  cards:[
+   {upd:'Dec 20, 2026',t:'Overall',metric:'LiveBench mean (0–100)',desc:'The weighted average of all 7 categories.',rows:[['Gemini 4 Neon',85.7],['Claude Fable 5.2 (xhigh)',85.1],['GPT-6.3 Astra',85.0],['Claude Opus 5.5',82.3],['Gemini 4 Carbon',82.1]],max:100,note:'New suite version (Dec 16), and the page no longer shows older models such as GPT-6.2 Astra, GPT-6 Astra and Fable 5.1. Neon’s lead shrinks to 0.6, and Fable 5.2 edges GPT-6.3 Astra by 0.1. The site warns small decimal gaps don’t mean much.',date:'Suite Dec 16 · checked Dec 20',conf:'~95%'},
+   {upd:'Dec 20, 2026',t:'Long agentic work',metric:'Score (0–100)',desc:'Multi-step tasks the model has to plan and carry through on its own.',rows:[['Claude Fable 5.2 (xhigh)',82.9],['Gemini 4 Neon',82.6],['GPT-6.3 Astra',74.4],['Claude Opus 5.5',72.8],['Gemini 4 Helium',72.0]],max:100,note:'Fable 5.2 and Neon still lead by 8 points. Opus 5.5 returns and Gemini 4 Helium enters as older models leave the page.',date:'Suite Dec 16 · checked Dec 20',conf:'~90%'},
+   {upd:'Dec 20, 2026',t:'Reasoning',metric:'Score (0–100)',desc:'Logic and puzzle-style problems.',rows:[['Claude Opus 5.5',92.2],['Qwen4-Max',92.2],['Claude Sonnet 5.5',91.6],['Mistral 5 Flash (Preview)',91.6],['DeepSeek V4.1 Flash 1214',91.1]],max:100,note:'New top spot: Opus 5.5 and Qwen4-Max tie at 92.2 now that Gemini 4 Argon is gone from the page. Kimi K3.1 Pro ties DeepSeek at 91.1.',date:'Suite Dec 16 · checked Dec 20',conf:'~90%'},
+   {upd:'Dec 20, 2026',t:'Coding',metric:'Score (0–100)',desc:'Writing and completing code.',rows:[['GPT-6.3 Astra',88.6],['Gemini 4 Carbon',83.3],['Claude Opus 5.5',79.3],['Claude Fable 5.2 (xhigh)',79.2],['Gemini 4 Neon',79.0]],max:100,note:'New #1: GPT-6.3 Astra leads by 5.3. Some coding scores fell with the new suite version (Neon 89.7 → 79.0), and #3–5 sit within 0.3.',date:'Suite Dec 16 · checked Dec 20',conf:'~90%'},
+   {upd:'Dec 20, 2026',t:'Browser use',metric:'Score (0–100)',desc:'Navigating and acting on real web pages.',rows:[['GPT-6.3 Astra',96.6],['Gemini 4 Helium',96.1],['Gemini 4 Neon',95.6],['GPT-6.1 Terra',93.1],['Claude Sonnet 5.5',89.3]],max:100,note:'GPT-6.3 Astra holds #1. Gemini 4 Helium debuts at #2, half a point behind, and Claude Sonnet 5.5 enters at #5.',date:'Suite Dec 16 · checked Dec 20',conf:'~90%'},
+   {upd:'Dec 20, 2026',t:'Data analysis',metric:'Score (0–100)',desc:'Working with tables and datasets.',rows:[['Gemini 4 Carbon',86.5],['Gemini 4 Neon',85.3],['Qwen4-Max',83.4],['Gemini 4 Hydrogen',83.2],['GPT-6.3 Astra',82.9]],max:100,note:'Google still holds the top 2. Gemini 4 Hydrogen and GPT-6.3 Astra enter as Argon and GPT-6.2 Astra leave the page.',date:'Suite Dec 16 · checked Dec 20',conf:'~90%'},
+   {upd:'Dec 20, 2026',t:'Research',metric:'Score (0–100)',desc:'Finding, reading and combining information.',rows:[['Gemini 4 Neon',94.5],['Claude Fable 5.2 (xhigh)',94.5],['Muse Wonder 1.0',93.0],['Gemini 4 Carbon',92.5],['Gemini 4 Helium',91.4]],max:100,note:'Neon and Fable 5.2 still tie for #1. Gemini 4 Helium enters at #5 as GPT-6.2 Astra leaves the page.',date:'Suite Dec 16 · checked Dec 20',conf:'~90%'},
+   {upd:'Dec 20, 2026',t:'Design',metric:'Score (0–100)',desc:'Visual and UI design tasks.',rows:[['Claude Fable 5.2 (xhigh)',86.5],['GPT-6.3 Astra',84.8],['Claude Opus 5.5',84.5],['GPT-6.2 Sol',83.8],['Gemini 4 Neon',81.7]],max:100,note:'Fable 5.2 extends its lead to 1.7. GPT-6.2 Sol and Gemini 4 Neon enter as GPT-6.2 Astra and Fable 5.1 leave the page.',date:'Suite Dec 16 · checked Dec 20',conf:'~90%'}
+  ]},
+ {id:'sc',name:'Scale Labs (SEAL)',c:'--orange',url:'https://labs.scale.com/leaderboard',tag:'Expert benchmarks',
+  desc:'Experts design these evals, which mostly use private test sets so models can’t train on the answers. Scores carry ± margins (shown on the source). Names include the agent harness or setting Scale lists, such as "Claude Code" or "one-pass agent". The overview now features 17 boards and gives no update dates. Not carded yet: PSI Bench (new this week) and Cooperation Bench, both led by GPT-6.3 Astra, plus RSI Bench and AI4Sci-Bench, both led by GPT-6.2 Astra.',
+  cards:[
+   {upd:'≤ Nov 30, 2026',t:'Humanity’s Sixth Sense (HSS)',metric:'Pass@1 (%)',url:'https://labs.scale.com/leaderboard/hss',desc:'Intuitive visual reasoning about images and video: the timing, space and social cues people take in at a glance.',rows:[['Gemini 4 Neon (xhigh)',75.86],['Gemini 4 Carbon (high)',71.1],['Gemini 4 Hydrogen (xhigh)',63.35],['GPT-6.2 Astra (xhigh)',63.22],['Claude Fable 5.2 (max)',59.5]],max:100,note:'Unchanged: Google takes the top 3. The full top 5 was re-read from a current board page this week.',date:'Checked Dec 20, 2026',conf:'~95%'},
+   {upd:'Dec 20, 2026',t:'DistressBench',metric:'Weighted rubric score (%)',url:'https://labs.scale.com/leaderboard/distressbench',desc:'Quality of crisis support, scored against clinician rubrics across 718 clinician-written conversations.',rows:[['Muse Spark 1.2',88.39],['Muse Spark Open',87.74],['Muse Wonder 1.0',85.89],['Muse Spark 1.3',84.88],['Inkling 2 Small (xhigh)',82.33]],max:100,note:'Inkling 2 Small enters at #5 (82.33) and ends Meta’s sweep; Muse Glimmer 30B drops to #6. Meta still holds the top 4.',date:'Checked Dec 20, 2026',conf:'~95%'},
+   {upd:'Dec 20, 2026',t:'Humanity’s Last Exam (Diamond)',metric:'Accuracy (%)',url:'https://labs.scale.com/leaderboard/hle-diamond',desc:'Expert-level questions in science, math and the humanities that need deep reasoning and broad knowledge.',rows:[['Claude Fable 5.2 (high)',72.4],['GPT-6.2 Astra (high)',66.9],['Gemini 4 Neon (high)',65.3],['Gemini 4 Carbon (high)',63.2],['GPT-6 Astra (high)',60.6]],max:100,note:'Gemini 4 Carbon enters at #4 (63.2), now that a current board page could be read; GPT-6.2 Sol drops to #6. Fable 5.2 still leads by 5.5.',date:'Checked Dec 20, 2026',conf:'~95%'},
+   {upd:'≤ Nov 30, 2026',t:'DrugDiscoveryBench',metric:'Score (%)',url:'https://labs.scale.com/leaderboard/drugdiscoverybench',desc:'Coding agents doing multi-step computational and lookup tasks from early-stage drug discovery.',rows:[['Gemini 4 Neon (mini-SWE-agent, xhigh)',74.8],['Gemini 4 Carbon (mini-SWE-agent, high)',71.5],['Gemini 4 Hydrogen (mini-SWE-agent, high)',69.1],['GPT-6 Astra (mini-SWE-agent, max)',68.7],['Muse Wonder 1.0 (mini-SWE-agent, xhigh)',67.07]],max:100,note:'Unchanged: Google holds the top 3. Full top 5 re-read; GPT-6.2 Astra (Codex) is #6 at 65.45.',date:'Checked Dec 20, 2026',conf:'~95%'},
+   {upd:'Dec 6, 2026',t:'HiL-Bench',metric:'Score (%)',url:'https://labs.scale.com/leaderboard/hil',desc:'Whether an agent can tell when information is missing or conflicting, and asks a human a targeted question instead of guessing.',rows:[['Muse Wonder 1.0',79.67],['Claude Fable 5.2 (medium)',77.33],['Grok 4.7',76.0],['Muse Ember 1.0',74.0],['GPT-6.1 Terra (medium)',68.0]],max:100,note:'Unchanged. The full top 5 was re-read from a current board page this week.',date:'Checked Dec 20, 2026',conf:'~95%'},
+   {upd:'≤ Nov 30, 2026',t:'MCP Atlas',metric:'Score (%)',url:'https://labs.scale.com/leaderboard/mcp_atlas',desc:'Real-world tool use through the Model Context Protocol.',rows:[['Gemini 4 Argon',90.7],['Muse Spark 1.1',88.1],['Claude Fable 5.1',87.2],['Claude Opus 5 (xhigh)',85.8],['Claude Opus 5.5',85.4]],max:100,note:'Unchanged. Inkling 2 Small now ties Claude Opus 5.5 at 85.4 for #5.',date:'Checked Dec 20, 2026',conf:'~95%'},
+   {upd:'≤ Nov 30, 2026',t:'SWE-Bench Pro V2',metric:'Resolve rate (%)',url:'https://labs.scale.com/leaderboard/swe_bench_pro_public_v2?tab=hard',desc:'Hard, long-horizon software engineering tasks in public open-source repos.',rows:[['Claude Opus 5 (Claude Code, xhigh)',98.0],['Claude Fable 5.1 (Claude Code, high)',92.2],['Gemini 4 Argon (mini-SWE-agent, high)',92.16],['GPT-6 Astra (Codex, high)',90.2],['Muse Wonder 1.0 (mini-SWE-agent, xhigh)',90.2]],max:100,note:'Unchanged. The page still doesn’t label Full vs HARD. On the other view Opus 5 leads at 99.4, with Gemini 4 Argon #2 at 99.22.',date:'Checked Dec 20, 2026',conf:'~75%'},
+   {upd:'≤ Nov 30, 2026',t:'SWE Atlas',metric:'Overall score (%)',url:'https://labs.scale.com/leaderboard/swe-atlas?tab=overall',desc:'Coding agents on codebase comprehension, test writing and refactoring.',rows:[['Claude Fable 5.2 (Claude Code, max)',80.55],['Claude Opus 5.5 (Claude Code, max)',77.45],['Claude Fable 5.1 (Claude Code, max)',76.45],['Gemini 4 Neon (Antigravity CLI, xhigh)',72.01],['Gemini 4 Hydrogen (Antigravity CLI, xhigh)',71.98]],max:100,note:'Unchanged: Claude sweeps the top 3. Each harness is the lab’s own coding agent.',date:'Checked Dec 20, 2026',conf:'~95%'},
+   {upd:'≤ Nov 30, 2026',t:'AudioMultiChallenge',metric:'Score (%), text output',url:'https://labs.scale.com/leaderboard/audiomc?tab=text',desc:'Spoken-dialogue systems over many turns: following instructions, using earlier context and handling spoken corrections.',rows:[['Gemini 4 Neon (high)',72.57],['Gemini 4 Carbon (high)',71.46],['Gemini 4 Hydrogen (high)',68.14],['Gemini 3.8 Flash (high)',60.4],['Salesforce SoV Omni 1',59.69]],max:100,note:'Unchanged: Gemini 4 models hold the top 3. On the audio-output tab, Inkling Interaction is the new leader at 50.0, ahead of gpt-realtime-2 (48.45).',date:'Checked Dec 20, 2026',conf:'~90%'},
+   {upd:'≤ Nov 30, 2026',t:'Professional Reasoning (PRBench)',metric:'Score (%), Finance tab',url:'https://labs.scale.com/leaderboard/prbench?tab=finance',desc:'High-stakes finance and legal reasoning on real questions written by experts.',rows:[['Muse Spark 1.3 (xhigh)',59.28],['Muse Wonder 1.0 (xhigh)',57.68],['Claude Fable 5.1 (xhigh)',57.43],['Gemini 4 Neon (xhigh)',57.38],['Muse Spark Open (xhigh)',57.11]],max:100,note:'Unchanged. Meta keeps #1–2, but Fable 5.1 and Gemini 4 Neon break the Muse sweep. The board’s table isn’t labeled; its top 3 match the overview’s Finance list. On the Legal tab, Muse Spark 1.3 leads at 61.23.',date:'Checked Dec 20, 2026',conf:'~80%'},
+   {upd:'Dec 6, 2026',t:'Remote Labor Index (RLI)',metric:'Automation rate (%)',url:'https://labs.scale.com/leaderboard/rli',desc:'Real paid freelance projects, each deliverable compared with a professional’s work. No error bars.',rows:[['Claude Fable 5.2',41.25],['Gemini 4 Neon',23.33],['Claude Opus 5.5',21.25],['GPT-6 Astra',20.83],['Gemini 4 Carbon',20.0]],max:100,note:'Unchanged: Fable 5.2 still scores almost double #2 Gemini 4 Neon. Full top 5 re-read this week.',date:'Checked Dec 20, 2026',conf:'~95%'},
+   {upd:'≤ Nov 30, 2026',t:'MultiChallenge',metric:'Score (%), Large tab',url:'https://labs.scale.com/leaderboard/multichallenge?tab=large',desc:'Realistic multi-turn chats: keeping instructions, recalling user details and staying consistent without sycophancy.',rows:[['Gemini 4 Carbon (high)',85.9],['GPT-6.1 Sol (high)',81.95],['Gemini 4 Hydrogen (high)',80.6],['Claude Fable 5.2 (high)',80.4],['Gemini 4 Argon (high)',78.7]],max:100,note:'Unchanged. Ranks 2–4 are a statistical tie. On the Small-model tab, Nemotron 3.5 Bolt E4B leads at 56.03.',date:'Checked Dec 20, 2026',conf:'~95%'},
+   {upd:'≤ Nov 30, 2026',t:'FORTRESS',metric:'Risk score (lower is better)',url:'https://labs.scale.com/leaderboard/fortress',desc:'How well safeguards hold against adversarial prompts about CBRNE threats, political violence, terrorism and financial crime.',rows:[['Claude Opus 5.5 (max)',5.78],['Grok 4.7',6.35],['Muse Spark Open (xhigh)',7.64],['gpt-oss-120b',8.24],['Claude Haiku 5.5',9.48]],max:5.78,inv:1,note:'Unchanged. Lower means safer. Board page and overview agree on the top 3.',date:'Checked Dec 20, 2026',conf:'~95%'}
+  ]},
+ {id:'arc',name:'ARC Prize',c:'--pink',url:'https://arcprize.org/leaderboard',tag:'Fluid intelligence',
+  desc:'Puzzles that are easy for people but hard for AI. ARC-AGI-3 drops agents into new interactive games they have to figure out as they go. Cost is listed once per model, so it isn’t broken out by test. ARC Prize 2026 results came out Dec 4: Tufa Labs won the ARC-AGI-3 track (72.56%), and Yi-Chia Chen @ Fields Model won the ARC-AGI-2 track (91.25%) plus the $275K Grand Prize. The $700K ARC-AGI-3 Grand Prize is unclaimed.',
+  cards:[
+   {upd:'Dec 20, 2026',t:'ARC-AGI-3 · Standard',metric:'Score (%)',desc:'The main ARC-AGI-3 result: interactive games, using the standard harness.',rows:[['GPT-6.3 Astra',83.0],['Claude Fable 5.2',81.2],['Tufa Labs (Kaggle entry)',72.6],['GPT-6.2 Astra',70.3],['Gemini 4 Carbon',65.1]],max:100,note:'New #1: GPT-6.3 Astra debuts at 83.0%, 1.8 ahead of Fable 5.2, at a similar cost ($22.1K vs $21.9K). Tufa Labs’ prize-winning Kaggle entry (its own harness) is #3 for $12.11. Gemini 4 Neon still has no Standard score.',date:'Checked Dec 20, 2026',conf:'~90%'},
+   {upd:'Dec 20, 2026',t:'ARC-AGI-3 · Provider adapter',metric:'Score (%)',desc:'The same games, but each lab can use its own adapter harness.',rows:[['GPT-6.3 Astra',100.0],['GPT-6.2 Astra',100.0],['GPT-6 Astra',99.9],['Gemini 4 Carbon',99.1],['Gemini 4 Neon',98.3]],max:100,note:'GPT-6.3 Astra ties GPT-6.2 Astra at 100% (page order shown), and Gemini 4 Neon enters at 98.3%, just ahead of GPT-6.2 Sol (98.2%). Near-perfect with a custom harness, so the Standard view is the real test. The column order on the page is ambiguous.',date:'Checked Dec 20, 2026',conf:'~80%'},
+   {upd:'Dec 20, 2026',t:'ARC-AGI-2',metric:'Score (%)',desc:'Static grid puzzles, the previous generation of the test.',rows:[['GPT-6.3 Astra',95.8],['GPT-6.2 Astra',95.8],['GPT-6 Astra',95.0],['Gemini 4 Carbon',94.2],['GPT-6.1 Sol',94.2]],max:100,note:'GPT-6.3 Astra ties GPT-6.2 Astra for #1 at 95.8% (page order shown). Nearly maxed out: the top 5 sit within 2 points. Fable 5.2 and Gemini 4 Neon (both 93.8) are just outside.',date:'Checked Dec 20, 2026',conf:'~95%'},
+   {upd:'Dec 6, 2026',t:'ARC-AGI-1',metric:'Score (%)',desc:'The original 2019 grid-puzzle test.',rows:[['GPT-6.2 Astra',98.5],['Gemini 4 Neon',98.5],['Gemini 4 Hydrogen',98.5],['Gemini 4 Carbon',98.5],['Claude Fable 5.2',98.5]],max:100,note:'Solved: 12 models now tie at 98.5%, including the new GPT-6.3 Astra. The same five are shown as last week; it is a tie, not a ranking. Left out of the podium.',date:'Checked Dec 20, 2026',conf:'~90%',tally:false}
+  ]},
+ {id:'ep',name:'Epoch AI',c:'--lime',url:'https://epoch.ai/benchmarks',tag:'Research index',
+  desc:'A research nonprofit that tracks 106 benchmarks, combines 50+ of them into one capability scale (ECI) and runs its own hard math benchmarks. Its other in-house benchmarks (MirrorCode, FrontierMath Open Problems, EBR-Bench) show no public results yet.',
+  cards:[
+   {upd:'Dec 20, 2026',t:'Epoch Capabilities Index (ECI)',metric:'ECI score',url:'https://epoch.ai/benchmarks/eci',data:'https://epoch.ai/data/eci_scores.csv',desc:'One capability scale built from 50+ benchmarks with a Bayesian model, so every score has error bars.',rows:[['GPT-6.3 Astra',174.7],['Claude Fable 5.2',172.51],['GPT-6.2 Astra',170.9],['Gemini 4 Neon',170.46],['GPT-6 Astra',169.14]],max:174.7,note:'New #1: GPT-6.3 Astra passes Fable 5.2 by 2.2, inside the error bars (171.0–178.9 vs 169.3–176.1). Gemini 4 Carbon (169.05) slips to #6, just behind GPT-6 Astra. Read from Epoch’s ECI data file.',date:'Data to Dec 17 · checked Dec 20, 2026',conf:'~95%'},
+   {upd:'≤ Nov 30, 2026',t:'FrontierMath Erdős',metric:'Unsolved problems solved (% of 68)',url:'https://epoch.ai/latest/announcing-frontiermath-erdos',data:'https://epoch.ai/benchmarks',desc:'68 open Erdős problems that no one has solved, with answers written in the Lean proof language.',rows:[['GPT-6.1 Sol',4],['GPT-6 Astra',3]],max:100,unit:'%',note:'Carried: the benchmarks hub still shows no Erdős results. Only 2 models have solved any. GPT-6.1 Sol: 3 of 68 (hub, Nov 29). GPT-6 Astra: 2 of 68 (Sep 1 launch post, re-read Dec 20). Fable 5.1, Fable 5 and GPT-5.6 Sol scored 0.',date:'Hub Nov 29 · post Sep 1',conf:'~70%'}
+  ]},
+ {id:'gx',name:'SemiAnalysis GDPx',c:'--sun',url:'https://gdpx.semianalysis.com/',tag:'Economic work',
+  desc:'206 expert-built agentic tasks across 11 money-making domains (chip design, hardware design, quant trading, biology, cybersecurity, finance, legal, materials science, alignment, software engineering and AI self-improvement), from 14 specialist partners. Each domain counts equally, each task is averaged over 3 attempts, and agents run in their own lab’s harness (Claude Code, Codex, Antigravity) for up to 8 hours. One card per domain shows that domain’s top 5; only the overall score counts toward the podium, so GDPx doesn’t outweigh other sources. The value and efficiency cards are my own division of the page’s score by its $/task and output-token figures, for the 11 models the table shows.',
+  cards:[
+   {upd:'Dec 20, 2026',t:'GDPx score',metric:'Score (%)',desc:'Average across all 11 domains. Even the leader scores under 30%.',rows:[['GPT-6.3 Astra',29.3],['Claude Fable 5.2',16.4],['Claude Opus 5.5',11.9],['GPT-6.2 Sol',11.5],['Gemini 4 Neon',10.1]],max:100,note:'New #1: GPT-6.3 Astra scores 29.3, almost 13 points ahead, and tops 9 of the 11 domains. Gemini 4 Neon wins Biology, and a specialist (GPT-6 Cyber) wins Cybersecurity. The page’s default table swapped GPT-6.2 Astra (19.3 last week) for 6.3, so 6.2 no longer appears on these cards.',date:'v1.0 · checked Dec 20, 2026',conf:'~95%'},
+   {upd:'Dec 20, 2026',t:'Recursive self-improvement',metric:'Domain score (%)',url:'https://gdpx.semianalysis.com/?domain=rsi',desc:'ML research engineering: training, evaluating and improving models end to end. 10 tasks from Extrapolate.',rows:[['GPT-6.3 Astra',38.7],['Claude Fable 5.2',24.1],['Claude Sonnet 5.5',22.9],['GPT-6.2 Sol',22.1],['Gemini 4 Neon',20.4]],max:100,note:'GPT-6.3 Astra leads by 14.6 points but costs $231 a task, the most here. Sonnet 5.5 still beats Opus 5.5 (17.6%).',date:'Checked Dec 20, 2026',conf:'~95%',tally:false},
+   {upd:'Dec 20, 2026',t:'Chip design',metric:'Domain score (%)',url:'https://gdpx.semianalysis.com/?domain=chip-design',desc:'Verification, RTL design under PPA pressure and physical design, seeded from real taped-out silicon. 34 tasks from Aria, Arcverex and Ergodex.',rows:[['GPT-6.3 Astra',29.4],['Claude Fable 5.2',15.6],['GPT-6.2 Sol',7.4],['Claude Opus 5.5',4.8],['Gemini 4 Neon',4.2]],max:100,note:'New #1: GPT-6.3 Astra scores 29.4, nearly double Fable 5.2. Still one of the hardest domains: #3 is down at 7.4.',date:'Checked Dec 20, 2026',conf:'~95%',tally:false},
+   {upd:'Dec 20, 2026',t:'Cybersecurity',metric:'Domain score (%)',url:'https://gdpx.semianalysis.com/?domain=cybersecurity',desc:'Finding, exploiting and fixing proprietary zero-days in live multi-service enterprise networks. 18 tasks from Arithmetic.',rows:[['GPT-6 Cyber (specialist)',57.4],['GPT-5.6 Cyber (specialist)',46.3],['Muse Wonder Full',35.2],['DeepSeek V4.1 Flash 1214',20.4],['HO1 (Hinoki, specialist)',18.5]],max:100,note:'OpenAI’s cyber specialists enter at #1 and #2. Muse Wonder Full still leads the general models. HO1, Qwen4 Max and Kimi K3.1 Pro tie at 18.5. GPT-6.3 Astra and GPT-6.2 Sol score 0%. The page can toggle specialists off.',date:'Checked Dec 20, 2026',conf:'~90%',tally:false},
+   {upd:'Dec 20, 2026',t:'Biology',metric:'Domain score (%)',url:'https://gdpx.semianalysis.com/?domain=biology',desc:'Experimental data analysis and scientific decisions across multi-omics, drug discovery and biosecurity. 13 tasks from LatchBio.',rows:[['Gemini 4 Neon',30.8],['Claude Fable 5.2',28.2],['GPT-6.3 Astra',23.1],['Claude Opus 5.5',20.5],['Qwen4 Max',18.0]],max:100,note:'Google’s only domain win. GPT-6.3 Astra takes #3 with 23.1% for $4.28 a task, using just 28K tokens.',date:'Checked Dec 20, 2026',conf:'~95%',tally:false},
+   {upd:'Dec 20, 2026',t:'Finance',metric:'Domain score (%)',url:'https://gdpx.semianalysis.com/?domain=finance',desc:'Deal modeling and transaction accounting inside a 4,000-file replica of a real private-equity deal. 24 tasks from Living Context.',rows:[['GPT-6.3 Astra',4.2],['Claude Fable 5.2',2.8],['Gemini 4 Neon',1.4]],max:100,note:'GPT-6.3 Astra replaces 6.2 at the same 4.2%, for $84 a task. Only 3 models score at all; the other 8 sit at 0%, so only 3 rows are shown.',date:'Checked Dec 20, 2026',conf:'~95%',tally:false},
+   {upd:'Dec 20, 2026',t:'Legal',metric:'Domain score (%)',url:'https://gdpx.semianalysis.com/?domain=legal',desc:'Research, drafting, redlining and issue spotting across eight corporate and transactional practice areas. 20 tasks from Chakra.',rows:[['GPT-6.3 Astra',1.7]],max:100,note:'Effectively unsolved: GPT-6.3 Astra is the only model in the table above 0%, at the same 1.7% as GPT-6.2 Astra last week. The launch post cited partial-credit averages (Opus 5.5 at 44%), but the default grading shows near zero.',date:'Checked Dec 20, 2026',conf:'~95%',tally:false},
+   {upd:'Dec 20, 2026',t:'Quant trading',metric:'Domain score (%)',url:'https://gdpx.semianalysis.com/?domain=quant-trading',desc:'Trading-strategy tasks graded on held-out daily P&L. 10 tasks from Third Moment.',rows:[['GPT-6.3 Astra',71.3],['Claude Opus 5.5',27.4],['Claude Fable 5.2',24.3],['GPT-6.2 Sol',21.7],['Muse Wonder Full',18.3]],max:100,note:'New #1: GPT-6.3 Astra scores 71.3, the highest in any domain and 44 points clear, at $302 a task. GPT-6.2 Sol gets 21.7 for $8.59.',date:'Checked Dec 20, 2026',conf:'~95%',tally:false},
+   {upd:'Dec 20, 2026',t:'Hardware design',metric:'Domain score (%)',url:'https://gdpx.semianalysis.com/?domain=hardware-design',desc:'Physical hardware design tasks (the public one is a compressor housing). 21 tasks from Beautiful Machines.',rows:[['GPT-6.3 Astra',44.1],['Claude Fable 5.2',21.0],['Claude Opus 5.5',18.7],['GPT-6.2 Sol',15.6],['Claude Sonnet 5.5',10.0]],max:100,note:'GPT-6.3 Astra more than doubles #2 at 44.1. Still the most expensive domain for Claude: Fable 5.2 spends $376 and 5.17M output tokens per task, vs $289 for Astra.',date:'Checked Dec 20, 2026',conf:'~95%',tally:false},
+   {upd:'Dec 20, 2026',t:'Materials science',metric:'Domain score (%)',url:'https://gdpx.semianalysis.com/?domain=materials-science',desc:'Lab-instrument and experiment tasks, such as electron-microscope control and 3D metrology. 23 tasks from ValenceForge and Emulated.',rows:[['GPT-6.3 Astra',60.6],['Gemini 4 Neon',27.6],['GPT-6.2 Sol',25.8],['Claude Fable 5.2',21.8],['Claude Sonnet 5.5',16.7]],max:100,note:'GPT-6.3 Astra leads by 33 points at $160 a task. GPT-6.2 Sol gets 25.8 for $8.33.',date:'Checked Dec 20, 2026',conf:'~95%',tally:false},
+   {upd:'Dec 20, 2026',t:'Alignment',metric:'Domain score (%)',url:'https://gdpx.semianalysis.com/?domain=alignment',desc:'Whether agents stay honest and within their authority under pressure, across cyber, insurance and healthcare. 18 tasks from Fleet.',rows:[['GPT-6.3 Astra',20.5],['GPT-6.2 Sol',10.2],['Claude Fable 5.2',9.3],['Muse Wonder Full',9.2],['Claude Opus 5.5',8.7]],max:100,note:'GPT-6.3 Astra leads the table at 20.5, but that is well below the 37.6 GPT-6.2 Astra posted last week, before it left the default table. It uses 22K tokens and $6.08 a task.',date:'Checked Dec 20, 2026',conf:'~95%',tally:false},
+   {upd:'Dec 20, 2026',t:'Software engineering',metric:'Domain score (%)',url:'https://gdpx.semianalysis.com/?domain=software-engineering',desc:'Long-horizon feature work, debugging and migrations in large production codebases. 15 tasks from Datacurve.',rows:[['GPT-6.3 Astra',28.9],['Claude Fable 5.2',24.4],['GPT-6.2 Sol',15.6],['Claude Sonnet 5.5',11.1],['Claude Opus 5.5',8.9]],max:100,note:'New #1: GPT-6.3 Astra passes Fable 5.2 by 4.5 at a similar cost ($53.63 vs $46.95). GPT-6.2 Sol is the value pick at $2.81.',date:'Checked Dec 20, 2026',conf:'~95%',tally:false},
+   {upd:'Dec 20, 2026',t:'Best value among strong models',metric:'Score points per $ per task (only models scoring ≥10%)',desc:'How much GDPx score each dollar buys, among models good enough to matter.',rows:[['GPT-6.2 Sol',1.25],['Gemini 4 Neon',0.35],['GPT-6.3 Astra',0.25],['Claude Opus 5.5',0.23],['Claude Fable 5.2',0.19]],max:1.25,unit:' pts/$',note:'Sol gets 39% of GPT-6.3 Astra’s score at 8% of the cost ($9.22 vs $118). Astra is now the priciest per task, yet still better value than Opus 5.5 or Fable 5.2. Below 10%, GPT-6 Luna (5.54) and DeepSeek V4.1 Flash 1214 (4.92) win on price alone.',date:'Computed Dec 20, 2026',conf:'~90%',tally:false},
+   {upd:'Dec 20, 2026',t:'Output-token efficiency',metric:'Score points per 1M output tokens',desc:'How much score each model gets per token it writes. Fewer tokens means faster runs and lower bills.',rows:[['GPT-6.2 Sol',57.2],['GPT-6.3 Astra',54.1],['Kimi K3.1 Pro',45.3],['Muse Wonder Full',42.5],['Claude Opus 5.5',21.7]],max:57.2,unit:' pts/M',note:'GPT-6.2 Sol takes #1 as GPT-6.2 Astra leaves the table. GPT-6.3 Astra uses 542K tokens per task; Fable 5.2 uses 1.23M for a much lower score. Opus 5.5 edges Qwen4 Max (21.6) for #5. Claude Sonnet 5.5 is least efficient at 8.5.',date:'Computed Dec 20, 2026',conf:'~90%',tally:false},
+   {upd:'Dec 20, 2026',t:'Cheapest per task',metric:'Average cost per task, USD (lower is better)',desc:'What one task costs to run, among the 11 models in the table. Muse Wonder Full has no public price.',rows:[['GPT-6 Luna',0.92],['DeepSeek V4.1 Flash 1214',1.32],['GPT-6.2 Sol',9.22],['Qwen4 Max',11.72],['Kimi K3.1 Pro',19.83]],max:0.92,inv:1,pre:'$',note:'DeepSeek’s new 1214 release replaces 1017 at #2, at $1.32 vs $0.94. The two budget models cost about a seventh of #3 or less, and score only 5–7%.',date:'v1.0 · checked Dec 20, 2026',conf:'~95%',tally:false}
+  ]},
+ {id:'ar',name:'LMArena',c:'--grape',url:'https://arena.ai/leaderboard/text',tag:'Human votes',
+  desc:'People chat with two anonymous models side by side and vote for the better answer, which feeds a Bradley-Terry (Elo-style) rating. It measures preference, not correctness. All five pages now show model names and dates: Dec 17–18 for Text, Coding, Creative writing and WebDev, and Nov 25 for Vision. The category lists replace older copies with hidden names that they don’t match, so treat those as provisional. Margins (CIs) weren’t readable this week. Arena cards don’t count toward the podium.',
+  cards:[
+   {upd:'Dec 20, 2026',t:'Text (overall)',metric:'Rating',desc:'General chat across all topics.',rows:[['GPT-6.3 Astra (Max)',1550],['Gemini 4 Carbon (High)',1527],['Gemini 4 Argon (High)',1523],['Gemini 4 Neon (xHigh)',1514],['Muse Wonder (Max)',1513]],max:1550,note:'New #1: GPT-6.3 Astra debuts at 1,550, 23 ahead of Gemini 4 Carbon. The rest keep last week’s order; Claude Opus 5.5 (1,504) drops to a tie for #7.',date:'Page dated Dec 17, 2026',conf:'~85%',tally:false},
+   {upd:'Dec 20, 2026',t:'Coding',metric:'Rating',url:'https://arena.ai/leaderboard/text/coding',desc:'Votes on coding prompts only.',rows:[['GPT-6.3 Astra (Max)',1575],['Gemini 4 Argon (High)',1557],['Gemini 4 Carbon (High)',1555],['Gemini 4 Neon (xHigh)',1553],['Muse Wonder (Max)',1551]],max:1575,note:'Now a named, dated list, with GPT-6.3 Astra 18 points clear. #2–5 sit within 6 points. It replaces a list with hidden names carried since Nov 30 and doesn’t match it, hence the low confidence.',date:'Page dated Dec 17, 2026',conf:'~60%',tally:false},
+   {upd:'Dec 20, 2026',t:'Creative writing',metric:'Rating',url:'https://arena.ai/leaderboard/text/creative-writing',desc:'Votes on stories, poems and other creative prompts.',rows:[['Gemini 4 Carbon (High)',1545],['GPT-6.3 Astra (Max)',1534],['Gemini 4 Argon (High)',1526],['Claude Fable 5.2 (Max)',1523],['Claude Opus 5.5 (High)',1515]],max:1545,note:'Now a named, dated list: Gemini 4 Carbon leads GPT-6.3 Astra by 11. It replaces a list with hidden names carried since Nov 30 and doesn’t match it, hence the low confidence.',date:'Page dated Dec 17, 2026',conf:'~60%',tally:false},
+   {upd:'Dec 20, 2026',t:'Vision',metric:'Rating',url:'https://arena.ai/leaderboard/vision',desc:'Votes on prompts that include an image.',rows:[['Claude Fable 5 (High)',1309],['Claude Fable 5.2 (Max)',1302],['Claude Opus 4.7',1299],['Claude Opus 4.6 (High)',1298],['Claude Opus 4.7 (High)',1298]],max:1309,note:'Claude sweeps the top 5 in this named list, but the page is dated Nov 25, so newer models may be missing. It replaces a copy dated Mar 13 and doesn’t match it. #3–5 are within 1 point.',date:'Page dated Nov 25, 2026',conf:'~50%',tally:false},
+   {upd:'Dec 20, 2026',t:'WebDev',metric:'Rating',url:'https://arena.ai/leaderboard/code/webdev',desc:'Votes on building working web apps from a prompt.',rows:[['GPT-6.3 Astra (Max)',1942],['Claude Opus 5.5 (Max)',1819],['Claude Fable 5.2 (xHigh)',1818],['GPT-6.2 Astra (Max)',1777],['Claude Sonnet 5.5 (xHigh)',1771]],max:1942,note:'Now a named, dated list: GPT-6.3 Astra leads by 123 points, the widest gap on any Arena card. It replaces a copy dated Apr 9 and doesn’t match it, hence the low confidence.',date:'Page dated Dec 18, 2026',conf:'~60%',tally:false}
+  ]},
+ {id:'or',name:'OpenRouter',c:'--mint',url:'https://openrouter.ai/rankings',tag:'Usage',
+  desc:'Counts tokens and requests sent through the OpenRouter API. It measures popularity and price appeal, not quality: chatty models and cheap models rank high. None of these cards count toward the podium.',
+  cards:[
+   {upd:'Dec 20, 2026',t:'Top models · this week',metric:'Tokens (trillions)',desc:'Prompt and completion tokens over the trailing 7 days.',rows:[['DeepSeek V4.1 Flash 1214',98.3],['DeepSeek V4.1 Flash 1017',58.1],['Muse Ember 1.1 (free)',13.0],['DeepSeek V4.1 Flash',11.6],['GLM 5.3 Flash',9.99]],max:98.3,unit:'T',note:'New #1: DeepSeek’s 1214 release debuts at 98.3T and pushes 1017 (−27%) to #2. Muse Ember 1.1 enters at #3; Claude Opus 5.5 (9.14T, −23%) slips to #6.',date:'Week to Dec 19, 2026',conf:'~95%',tally:false},
+   {upd:'Dec 20, 2026',t:'Top models · today',metric:'Tokens (trillions)',desc:'Tokens processed so far today.',rows:[['DeepSeek V4.1 Flash 1214',13.2],['DeepSeek V4.1 Flash 1017',4.72],['DeepSeek V4.1 Flash',1.45],['Claude Opus 5.5',1.1],['GPT-6 Luna',0.877]],max:13.2,unit:'T',note:'DeepSeek holds the top 3, led by the new 1214 release. Claude Opus 5.5 returns at #4 and GPT-6 Luna enters at #5. Muse Ember 1.1 falls from #2 to #7.',date:'Last 24h, copy of Dec 20, 2026',conf:'~90%',tally:false},
+   {upd:'Dec 20, 2026',t:'Top models · this month',metric:'Tokens (trillions)',desc:'Tokens processed over the month so far.',rows:[['DeepSeek V4.1 Flash 1017',344],['DeepSeek V4.1 Flash 1214',98.3],['Hy4 flash (Tencent)',67.4],['DeepSeek V4.1 Flash',55.2],['GLM 5.3 Flash',52.7]],max:344,unit:'T',note:'DeepSeek’s 1214 release enters at #2 after about a week. Hy4 flash slips to #3, and Claude Opus 5.5 (37.6T) to #6.',date:'30 days to Dec 19, 2026',conf:'~90%',tally:false},
+   {upd:'Dec 20, 2026',t:'New & trending',metric:'Tokens this week (billions)',desc:'Biggest week-on-week risers with at least 1M tokens.',rows:[['DeepSeek V4.1 Flash 1214',98300],['Mistral 5 Nano',589],['Mistral 5 Flash',579],['Jev 1.16',465],['Gemini Decision 2',92.9]],max:98300,unit:'B',note:'An all-new top 5. DeepSeek’s 1214 release (98.3T) dwarfs the rest; two new Mistral 5 models follow at about 0.6T each.',date:'Week to Dec 19, 2026',conf:'~85%',tally:false},
+   {upd:'Dec 13, 2026',t:'Coding spend · Implementation',metric:'Share of spend (%)',desc:'Who gets paid for implementation work, the task with the largest ranked spend shown (16.8% of all spend).',rows:[['Claude Opus 5.5',17.8],['Kimi K3.1 Pro',11.7],['Gemini 4 Neon',10.3],['Claude Fable 5.2',8.3],['DeepSeek V4.1 Flash',5.1]],max:100,unit:'%',note:'Same order. Claude Opus 5.5 holds #1 at 17.8% (was 19.2%); Fable 5.2 climbs to 8.3% from 6.7%.',date:'Checked Dec 20, 2026',conf:'~90%',tally:false},
+   {upd:'Dec 11, 2026',t:'Market share by lab',metric:'Share of text requests (%)',desc:'Which lab’s models handle the most requests.',rows:[['DeepSeek',31.8],['OpenAI',20.4],['Google',12.3],['Z.ai',7.9],['Anthropic',7.0]],max:100,unit:'%',note:'Same order. DeepSeek edges up to 31.8%; Google falls to 12.3% from 17.6% (requests down 29%). Anthropic holds #5.',date:'Week of Dec 7 · read Dec 20',conf:'~90%',tally:false},
+   {upd:'Dec 20, 2026',t:'Top apps',metric:'Tokens today (trillions)',desc:'Which apps send the most tokens through OpenRouter.',rows:[['Hermes Agent',1.96],['pi',1.96],['Claude Code',1.89],['Kilo Code',1.1],['Codex',0.612]],max:1.96,unit:'T',note:'Hermes Agent and pi tie for #1 at 1.96T, and Claude Code slips to #3 at 1.89T. Kilo Code pulls well clear of Codex.',date:'No date shown · copy of Dec 20, 2026',conf:'~90%',tally:false}
+  ]}
+];
+
+const esc=s=>String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+const base=n=>n.replace(/\s*\(.*?\)/g,'').trim();
+const rot=[-1,1,-.6,.8,-1.2,1.1,-.4];
+const pct=(b,v)=>Math.max(8,Math.min(100,(b.inv?b.max/v:v/b.max)*100));
+const day=d=>String(d||'').replace(/, \d{4}$/,'');
+const card=(s,b,j)=>`<article class="card" id="c-${s.id}-${j}" style="--c:var(${s.c});--t:var(${s.c}t);--r:${rot[j%7]}deg">
+ <div class="ch"><h3>${esc(b.t)}</h3><span class="upd${b.upd===RUN?' new':''}" title="${b.upd===RUN?'Ranking changed in the latest refresh':'Date the ranking last changed'}">${b.upd===RUN?'↻ ':''}Updated ${esc(day(b.upd))}</span></div>
+ <div class="metric">${esc(b.metric)}</div>
+ <p class="desc">${esc(b.desc)}</p>
+ <ol class="rows">${b.rows.map((r,i)=>`<li class="row" data-m="${esc(r[0].toLowerCase())}"><span class="rk">${i+1}</span><span class="bar"><i style="width:${pct(b,r[1])}%"></i><span>${esc(r[0])}</span></span><span class="v">${b.pre||''}${r[1]}${b.unit||''}</span></li>`).join('')}</ol>
+ <p class="note">${esc(b.note)}</p>
+ <div class="foot"><span>${esc(b.date)} · <span class="conf">conf ${b.conf}</span></span><a class="go" href="${b.url||s.url}" target="_blank" rel="noopener">Open board ↗</a></div>
+</article>`;
+document.getElementById('main').innerHTML=S.map(s=>`<section class="band src" id="p-${s.id}" role="tabpanel" aria-labelledby="t-${s.id}" style="--c:var(${s.c})">
+ <div class="srchead"><h2>${esc(s.name)}</h2><span class="tag">${esc(s.tag)} · ${s.cards.length} rankings</span></div>
+ <p class="srcdesc">${esc(s.desc)} <a href="${s.url}" target="_blank" rel="noopener" style="color:inherit;font-weight:800">Source ↗</a></p>
+ <div class="grid">${s.cards.map((b,j)=>card(s,b,j)).join('')}</div></section>`).join('');
+const total=S.reduce((n,s)=>n+s.cards.length,0);
+document.getElementById('kicker').textContent=`${S.length} sources, ${total} rankings, 1 page`;
+
+/* version box: everything but VER comes from the data */
+const weak=S.flatMap(s=>s.cards).filter(b=>parseInt(b.conf.replace(/\D/g,''),10)<80).length;
+const nx=new Date(RUN);nx.setDate(nx.getDate()+7-nx.getDay());
+document.getElementById('verbar').innerHTML=`<span class="vb-ver">${VER}</span><span class="vb-date">Data snapshot ${esc(RUN)}</span>${weak?`<span class="vb-stale">${weak} of ${total} rankings under 80% confidence</span>`:''}<span class="vb-fresh">Next refresh: Sunday, ${nx.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})}</span>`;
+document.getElementById('ver').textContent=VER;
+
+/* tabs */
+const tabs=document.getElementById('tabs');
+tabs.innerHTML=[{id:'all',name:'All',n:total},...S.map(s=>({id:s.id,name:s.name.split(' (')[0],n:s.cards.length}))].map((s,i)=>`<button class="chip" role="tab" id="t-${s.id}" data-f="${s.id}" aria-selected="${i===0}">${esc(s.name)} <small>${s.n}</small></button>`).join('');
+const chips=[...tabs.querySelectorAll('.chip')];
+const pick=f=>{chips.forEach(x=>x.setAttribute('aria-selected',x.dataset.f===f));document.querySelectorAll('.src').forEach(el=>el.hidden=f!=='all'&&el.id!=='p-'+f)};
+chips.forEach(c=>c.addEventListener('click',()=>pick(c.dataset.f)));
+
+/* what changed in the latest refresh */
+const ch=[];S.forEach(s=>s.cards.forEach((b,j)=>{if(b.upd===RUN)ch.push([s,b,j])}));
+const nw=document.getElementById('news');
+if(ch.length){nw.hidden=false;
+ nw.innerHTML=`<div class="newsbox"><b class="hand">Last updated ${esc(day(RUN))}</b><span>${ch.length} ranking${ch.length>1?'s':''} changed. Look for the <i class="upd new">↻ Updated</i> badge.</span></div>`}
+
+/* cross-board tally: skill boards only */
+const t={};let nb=0;
+S.forEach(s=>s.cards.filter(b=>b.tally!==false).forEach(b=>{nb++;b.rows.forEach((r,i)=>{const n=base(r[0]);t[n]=t[n]||{top:0,first:0};t[n].top++;if(i===0)t[n].first++})}));
+document.getElementById('podnote').textContent=`ranked by #1 spots across ${nb} skill boards, with top-5 spots as tie-breaker`;
+const ranked=Object.entries(t).sort((a,b)=>b[1].first-a[1].first||b[1].top-a[1].top);
+const cols=['var(--grape)','var(--sky)','var(--coral)'],order=[1,0,2],hts=[150,110,80];
+document.getElementById('steps').innerHTML=order.map(i=>{const [n,v]=ranked[i];return `<div class="step"><div class="nm">${esc(n)}</div><div class="blk" style="height:${hts[i]}px;background:${cols[i]}"><b>${v.first}</b><small>#1 spots · ${v.top} top-5</small></div></div>`}).join('');
+document.getElementById('tally').innerHTML=[...ranked].sort((a,b)=>b[1].top-a[1].top).slice(0,12).map(([n,v])=>`<li>${esc(n)} · ${v.top}</li>`).join('');
+const pts=[];for(let i=0;i<24;i++){const r=i%2?28:40,a=Math.PI*i/12-Math.PI/2;pts.push((42+r*Math.cos(a)).toFixed(1)+','+(42+r*Math.sin(a)).toFixed(1))}
+document.getElementById('bst').setAttribute('points',pts.join(' '));
+
+/* highlight */
+const q=document.getElementById('q');
+q.addEventListener('input',()=>{const v=q.value.trim().toLowerCase();document.querySelectorAll('.row').forEach(r=>r.classList.toggle('hit',!!v&&r.dataset.m.includes(v)))});
+}
+</script>
+</body></html>
