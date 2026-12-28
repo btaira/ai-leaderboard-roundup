@@ -5,6 +5,8 @@
 <meta name="claude:search" content="A bright, hand-drawn-style scoreboard of AI model rankings from the major leaderboard sites, with one tab per source and one card per ranking. It shows a cross-board podium, the top models on each board, a confidence rating, and a search box that highlights a model. Also called an AI model leaderboard comparison or benchmark roundup.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;800&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<script>/* Saved theme, before first paint. The key is shared by every btaira.github.io page. */
+try { const t = localStorage.getItem('bt-theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch {}</script>
 <style>
 /* VOICE: bright, cheery hand-made infographic — a sticker-board of report cards
    IDEA: one tab per source, each a corkboard of report cards (one per ranking), plus a cross-board podium
@@ -12,7 +14,7 @@
    LAYOUT: hero podium band, source tabs + search, card grid (1–3 cols), notes footer */
 :root{color-scheme:light dark;--ink:#1B1340;--mute:#4A4570;--bg:light-dark(#FFF8E7,#1B1340);--fg:light-dark(#1B1340,#FFF8E7);--fgm:light-dark(#4A4570,#CFC8F0);
 --sky:#5BB5FF;--skyt:#DDF0FF;--coral:#FF7A6B;--coralt:#FFE2DD;--lime:#9BE04A;--limet:#E9F8D3;--grape:#B99BFF;--grapet:#EDE5FF;--sun:#FFD23F;--sunt:#FFF1B8;--pink:#FF9ECF;--pinkt:#FFE6F3;--mint:#7FE0D4;--mintt:#DDF8F4;--orange:#FFB36B;--oranget:#FFEBD6}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root[data-theme=light]{color-scheme:light!important}:root[data-theme=dark]{color-scheme:dark!important}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip;
 background-image:radial-gradient(light-dark(#1B134014,#FFF8E714) 1.5px,transparent 1.5px);background-size:22px 22px}
@@ -83,9 +85,36 @@ input{font:16px Nunito;min-height:44px;padding:0 14px;border-radius:999px;border
 .verbar .vb-fresh{color:var(--fgm);flex:1 1 200px}
 @media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}.tools{position:static}.verbar>span{flex:1 1 auto}}
 @media(prefers-reduced-motion:reduce){.card{transition:none}}
+/* Site controls: All sites, GitHub, theme. Same block on every btaira.github.io page. */
+.site-nav { --text: var(--fg); --muted: var(--fgm); --line: var(--fg); }
+.site-nav { display: flex; align-items: center; gap: 1.25rem; color: var(--text); font-weight: 600; font-size: .92rem; }
+.site-nav a, .site-theme { display: inline-flex; align-items: center; justify-content: center; gap: .45rem; min-height: 40px; color: inherit; text-decoration: none; white-space: nowrap; }
+.site-nav a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.site-nav svg { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.85; stroke-linecap: round; stroke-linejoin: round; }
+.site-theme { position: relative; padding-left: 1.25rem; border-left: 1px solid var(--line); }
+.site-theme select { appearance: none; border: 0; background: transparent; color: inherit; font: inherit; min-height: 40px; padding: 0 1.35rem 0 0; cursor: pointer; }
+.site-theme option { background: var(--bg); color: var(--text); }
+.site-theme svg:last-child { position: absolute; right: 0; width: 14px; pointer-events: none; }
+@media (max-width: 760px) { /* icons only */
+  .site-nav { gap: 0; }
+  .site-nav a span, .site-theme svg:last-child { display: none; }
+  .site-nav a, .site-theme { width: 40px; padding: 0; border: 0; }
+  .site-nav svg { width: 21px; height: 21px; }
+  .site-theme select { position: absolute; inset: 0; width: 100%; padding: 0; font-size: 16px; opacity: 0; }
+  .site-theme:focus-within { outline: 2px solid currentColor; border-radius: 8px; }
+}
+.site-row{display:flex;justify-content:space-between;align-items:center;gap:.6rem;margin-bottom:10px}.site-row b{font-size:clamp(16px,5vw,26px);line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.site-row .site-nav{flex:none}
 </style></head><body>
 
-<div class="band vb"><div class="verbar" id="verbar" role="group" aria-label="Version and data dates"></div></div>
+<div class="band vb">
+  <div class="site-row"><b class="hand">AI Leaderboard Roundup</b>
+    <div class="site-nav" role="group" aria-label="Site">
+      <a href="https://btaira.github.io/ai-github-pages/" title="All sites" aria-label="All sites"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg><span>All sites</span></a>
+      <a href="https://github.com/btaira/ai-leaderboard-roundup" title="GitHub repository" aria-label="GitHub repository"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 22v-3.6c0-.9.1-1.4.6-1.9-3.7-.5-7.2-1.6-7.2-7A5.5 5.5 0 0 1 4 5.6 5.2 5.2 0 0 1 4.1 2S5.6 1.6 8 3.4a14 14 0 0 1 8 0C18.4 1.6 19.9 2 19.9 2a5.2 5.2 0 0 1 .1 3.6 5.5 5.5 0 0 1 1.6 3.9c0 5.4-3.5 6.5-7.2 7 .5.5.6 1.1.6 2V22M9 19.5c-4.8 1.7-4.6-2.7-7-2.7"/></svg><span>GitHub</span></a>
+      <label class="site-theme" title="Color theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="theme-icon" d=""/></svg><select id="theme" aria-label="Color theme"><option value="light">Light</option><option value="dark">Dark</option><option value="auto" selected>Auto</option></select><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></label>
+    </div>
+  </div>
+  <div class="verbar" id="verbar" role="group" aria-label="Version and data dates"></div></div>
 
 <aside class="band news" id="news" aria-label="What changed" hidden></aside>
 
@@ -128,7 +157,7 @@ input{font:16px Nunito;min-height:44px;padding:0 14px;border-radius:999px;border
 <script>
 {
 /* ---- DATA: one source per tab, one card per ranking. rows: [name, value]. inv: lower is better. tally:false keeps a card out of the podium. upd: date the ranking (names or order) last changed; RUN: date of the latest refresh. data: where the figures are read from, when that differs from url (card) or url (source). ---- */
-const VER='v1.1'; /* bump on every published change; the version box and the commit title use it */
+const VER='v1.2'; /* bump on every published change; the version box and the commit title use it */
 const RUN='Dec 27, 2026';
 const S=[
  {id:'aa',name:'Artificial Analysis',c:'--sky',url:'https://artificialanalysis.ai/leaderboards/models',tag:'Benchmarks · cost · speed',
@@ -287,6 +316,31 @@ document.getElementById('bst').setAttribute('points',pts.join(' '));
 /* highlight */
 const q=document.getElementById('q');
 q.addEventListener('input',()=>{const v=q.value.trim().toLowerCase();document.querySelectorAll('.row').forEach(r=>r.classList.toggle('hit',!!v&&r.dataset.m.includes(v)))});
+}
+</script>
+<script>
+{
+/* Theme chooser */
+const ICON = {
+  light: 'M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.6 1.6m12.8 12.8L20 20M4 20l1.6-1.6M18.4 5.6L20 4',
+  dark: 'M20 14.5A8.5 8.5 0 1 1 9.5 4 7 7 0 0 0 20 14.5z',
+  auto: 'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 2v20'
+};
+const root = document.documentElement, pick = document.getElementById('theme');
+let theme = 'auto';
+try { theme = localStorage.getItem('bt-theme') || 'auto'; } catch {}
+if (!ICON[theme]) theme = 'auto';
+const show = () => { pick.value = theme; document.getElementById('theme-icon').setAttribute('d', ICON[theme]); };
+const pin = () => { if (theme !== 'auto' && root.dataset.theme !== theme) root.dataset.theme = theme; };
+pick.addEventListener('change', () => {
+  theme = pick.value;
+  if (theme === 'auto') delete root.dataset.theme;
+  pin(); show();
+  try { localStorage.setItem('bt-theme', theme); } catch {}
+});
+/* Claude's artifact viewer also sets data-theme; a pinned choice wins over it. */
+new MutationObserver(pin).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+pin(); show();
 }
 </script>
 </body></html>
