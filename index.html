@@ -103,7 +103,7 @@ input{font:16px Nunito;min-height:44px;padding:0 14px;border-radius:999px;border
   .site-theme select { position: absolute; inset: 0; width: 100%; padding: 0; font-size: 16px; opacity: 0; }
   .site-theme:focus-within { outline: 2px solid currentColor; border-radius: 8px; }
 }
-.site-row{display:flex;justify-content:space-between;align-items:center;gap:.6rem;margin-bottom:10px}.site-row b{font-size:clamp(16px,5vw,26px);line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.site-row .site-nav{flex:none}
+.site-row{display:flex;justify-content:space-between;align-items:center;gap:.6rem;margin-bottom:10px}.site-row b{font-size:clamp(16px,5vw,26px);line-height:1.2;white-space:nowrap}.site-row .site-nav{flex:none}
 </style></head><body>
 
 <div class="band vb">
@@ -157,7 +157,7 @@ input{font:16px Nunito;min-height:44px;padding:0 14px;border-radius:999px;border
 <script>
 {
 /* ---- DATA: one source per tab, one card per ranking. rows: [name, value]. inv: lower is better. tally:false keeps a card out of the podium. upd: date the ranking (names or order) last changed; RUN: date of the latest refresh. data: where the figures are read from, when that differs from url (card) or url (source). ---- */
-const VER='v1.2'; /* bump on every published change; the version box and the commit title use it */
+const VER='v1.3'; /* bump on every published change; the version box and the commit title use it */
 const RUN='Dec 27, 2026';
 const S=[
  {id:'aa',name:'Artificial Analysis',c:'--sky',url:'https://artificialanalysis.ai/leaderboards/models',tag:'Benchmarks · cost · speed',
